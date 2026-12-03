@@ -1,0 +1,15 @@
+name: Validate Blocklist
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate lists and generated formats
+        run: python3 build.py --check
